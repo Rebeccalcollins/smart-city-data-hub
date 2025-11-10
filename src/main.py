@@ -1,6 +1,7 @@
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 import time
+import json
 
 #settings
 url = "https://www.zoopla.co.uk/"
@@ -76,8 +77,12 @@ if __name__=="__main__":
         except:
             listing_data["address"] = ""
 
+        #extract price 
+        #try:
+         #   price_element = page.locator("p.fjlm")
+    listing_data.append(listing_items)
 
 
+    time.sleep(60)
 
-        time.sleep(60)
-
+json.dumps(listing_data)
